@@ -24,7 +24,7 @@ Azure Stream Analytics에서 사용하는 쿼리입니다.
 - `JSON_STRINGIFY(data)`로 JSON payload를 문자열 형태로 보존합니다.
 - 최종적으로 PostgreSQL 출력 대상인 `[postgres]`로 적재합니다.
 
-대상 API는 다음처럼 보입니다.
+대상 API
 
 - KHNP 계열: `weather`, `air`, `pwr`, `radiorate`
 - GOV 계열: `busan_rad`, `disaster_msg`, `kma_forecast`, `road_district`, `road_rad`, `ulsan_zone`, `ulsan_asos`
@@ -70,12 +70,12 @@ PostgreSQL 스키마 생성 및 초기 적재 SQL입니다.
 #### 5. `public.emergency_shelter_info`
 비상대피소 정보 테이블입니다.
 
-스크립트 안에는 **두 가지 버전**의 정의가 보입니다.
+**두 가지 버전**의 정의
 
 - 영문/설명형 컬럼 버전
 - 한글 컬럼명 기준 버전 (`시도명`, `대피소명`, `시설구분`, `도로명주소` 등)
 
-또한 PostGIS 확장 생성 구문이 포함되어 있어, 대피소 좌표 기반 공간 활용을 염두에 둔 구조로 보입니다.
+또한 PostGIS 확장 생성 구문이 포함되어 있어, 대피소 좌표 기반 공간 활용을 염두에 둔 구조입니다.
 
 #### 6. `public.gov_disaster_msg`
 재난문자 저장 테이블입니다.
@@ -97,7 +97,7 @@ PostgreSQL 스키마 생성 및 초기 적재 SQL입니다.
 
 함수명은 `public.fn_api_collection_dispatch()` 입니다.
 
-현재 스크립트상 확인되는 처리 로직은 다음과 같습니다.
+처리 로직은 다음과 같습니다.
 
 - `disaster_msg`: `gov_disaster_msg`로 upsert
 - `ulsan_asos`: `gov_ulsan_asos`로 upsert
@@ -108,7 +108,7 @@ PostgreSQL 스키마 생성 및 초기 적재 SQL입니다.
 ### `db-mock-data.sql`
 현재 저장소에서 내용이 비어 있는 파일입니다.
 
-향후 테스트용 더미 데이터, 초기 적재 예시, 시연용 샘플 INSERT 문 등을 담기 위한 용도로 보입니다.
+향후 테스트용 더미 데이터, 초기 적재 예시, 시연용 샘플 INSERT 문 등을 담기 위한 용도입니다.
 
 ## 데이터 처리 구조
 
@@ -143,7 +143,7 @@ public.api_collection (원천 이벤트 적재)
 
 ## 실행 순서 예시
 
-프로젝트를 처음 세팅할 때는 아래 순서로 적용하는 것이 자연스럽습니다.
+프로젝트를 처음 세팅할 때는 아래 순서로 적용합니다.
 
 ```sql
 -- 1) Azure Stream Analytics 출력 쿼리 준비
@@ -184,8 +184,6 @@ public.api_collection (원천 이벤트 적재)
 5. `stream-analytics-query.sql`에는 여러 API가 포함되어 있지만, 제공된 테이블 스크립트에서는 그중 일부만 구체적으로 정규화되어 있습니다.
 
 ## 개선 아이디어
-
-추후 저장소를 더 완성도 있게 만들려면 아래 내용을 추가하면 좋습니다.
 
 - 트리거 생성문(`CREATE TRIGGER`) 명시
 - 샘플 데이터 또는 `db-mock-data.sql` 실제 예제 추가
